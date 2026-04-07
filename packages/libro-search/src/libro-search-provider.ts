@@ -393,7 +393,8 @@ export class LibroSearchProvider extends AbstractSearchProvider {
 
   protected removeCellProvider = (index: number) => {
     const current = this.searchProviders.slice();
-    const provider = current.slice(index, 1)[0];
+    const provider = current.splice(index, 1)[0];
+    this.searchProviders = current;
     provider?.dispose();
   };
 
@@ -429,7 +430,7 @@ export class LibroSearchProvider extends AbstractSearchProvider {
   };
 
   protected selectCell(selectIndex: number) {
-    if (selectIndex >= 0 && selectIndex < this.view.model.cells.length - 1) {
+    if (selectIndex >= 0 && selectIndex < this.view.model.cells.length) {
       this.view.model.selectCell(this.view.model.cells[selectIndex]);
     }
   }
